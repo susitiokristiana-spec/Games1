@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #FFFBF2;
+  --color-cream-warm: #FFF4DC;
+  --color-ink: #2C221E;
+  --color-ink-soft: #5C4B42;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #FFFBF2;
+    color: #2C221E;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #FFFBF2;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(253, 224, 71, 0.22) 0%, transparent 32%),
+      radial-gradient(circle at 88% 18%, rgba(125, 211, 252, 0.24) 0%, transparent 30%),
+      radial-gradient(circle at 82% 86%, rgba(134, 239, 172, 0.22) 0%, transparent 32%),
+      radial-gradient(circle at 18% 82%, rgba(253, 164, 175, 0.16) 0%, transparent 30%);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Gentle tactile storybook card & button elevations */
+.toy-card {
+  box-shadow: 0 6px 0 rgba(92, 75, 66, 0.12), 0 12px 24px -10px rgba(92, 75, 66, 0.14);
+}
+
+.toy-btn {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.toy-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.toy-btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@keyframes waveGentle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.86) translateY(8px); }
+  70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes wiggleWrong {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-2deg); }
+  40% { transform: translateX(8px) rotate(2deg); }
+  60% { transform: translateX(-5px) rotate(-1deg); }
+  80% { transform: translateX(5px) rotate(1deg); }
+}
+
+@keyframes celebrateBounce {
+  0%, 100% { transform: scale(1) translateY(0); }
+  35% { transform: scale(1.08) translateY(-10px); }
+  65% { transform: scale(0.98) translateY(2px); }
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 40px), 340px, 0) rotate(var(--rot, 540deg)) scale(0.75);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-wave-gentle {
+  animation: waveGentle 2.8s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wiggle-wrong {
+  animation: wiggleWrong 360ms ease-in-out;
+}
+
+.animate-celebrate {
+  animation: celebrateBounce 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-confetti {
+  animation: confettiDrop 1150ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-wave-gentle,
+  .animate-pop-in,
+  .animate-wiggle-wrong,
+  .animate-celebrate,
+  .animate-confetti {
+    animation: none !important;
+  }
+  .toy-btn:hover:not(:disabled),
+  .toy-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+}
